@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import 'tailwindcss-animated';
+@import 'tailwind-animations';
+
+@theme {
+	--color-primary: #0f0f10;
+	--color-secondary: #f8f6f2;
+	--color-accent: #c8a96a;
+	--color-muted: #6b6b6b;
+	--color-button: #c8a96a;
+	--color-button-hover: #d8b77a;
+
+	--font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	--font-sans: 'Manrope', Arial, sans-serif;
+}
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+		min-width: 320px;
+		min-height: 100vh;
+		background-color: var(--color-secondary);
+		color: var(--color-primary);
+		font-family: var(--font-sans);
+		font-synthesis: none;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+}
+
+@layer components {
+	.btn-primary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background-color: var(--color-button);
+		color: var(--color-primary);
+		transition:
+			background-color 200ms ease,
+			transform 200ms ease;
+	}
+
+	.btn-primary:hover {
+		background-color: var(--color-button-hover);
+	}
+
+	.btn-primary:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

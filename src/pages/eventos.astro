@@ -1,0 +1,14 @@
+---
+import Header from '../components/Header.astro';
+import EventsExperience from '../components/EventsExperience.astro';
+import Footer from '../components/Footer.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Eventos | Casa Blanca" description="Celebra bodas, aniversarios, cumpleaños y eventos corporativos en Casa Blanca, Melgar.">
+	<Header overlay={false} />
+	<main>
+		<EventsExperience />
+	</main>
+	<Footer showCta={false} />
+</Layout>

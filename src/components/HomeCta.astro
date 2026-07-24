@@ -1,0 +1,35 @@
+<section data-home-cta class="relative isolate overflow-hidden bg-primary py-24 text-secondary sm:py-28 lg:py-32" aria-labelledby="home-cta-title">
+	<div class="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_15%_50%,rgba(200,169,106,0.13),transparent_35%)]"></div>
+	<div class="absolute -right-24 -bottom-44 -z-10 size-[36rem] rounded-full border border-accent/10" aria-hidden="true"></div>
+	<div class="absolute -right-2 -bottom-24 -z-10 size-80 rounded-full border border-accent/10" aria-hidden="true"></div>
+
+	<div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 xl:px-16">
+		<div data-cta-reveal class="max-w-4xl animate-slide-up-fade animate-once animate-duration-1000 animate-ease-out animate-pause">
+			<p class="text-[0.65rem] font-bold tracking-[0.25em] text-accent uppercase">La mesa está servida</p>
+			<h2 id="home-cta-title" class="mt-5 text-[clamp(3.5rem,7vw,7.5rem)] leading-[0.84] font-medium tracking-[-0.04em]">
+				Ven a vivir <span class="italic font-normal text-accent">Casa Blanca.</span>
+			</h2>
+			<p class="mt-7 max-w-xl text-sm leading-7 text-secondary/55 sm:text-base sm:leading-8">Descubre nuestra propuesta gastronómica o reserva tu mesa para la próxima ocasión especial.</p>
+		</div>
+
+		<div data-cta-reveal class="flex animate-fade-left animate-once animate-delay-200 animate-duration-700 animate-ease-out animate-pause flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+			<a href="/menu" class="inline-flex min-h-14 min-w-48 items-center justify-center border border-secondary/35 px-7 text-xs font-bold tracking-[0.16em] uppercase transition-colors duration-300 hover:border-secondary hover:bg-secondary hover:text-primary">Conocer el menú</a>
+			<a href="/reservas" class="btn-primary min-h-14 min-w-48 gap-3 px-7 text-xs font-bold tracking-[0.16em] uppercase">Reservar mesa <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.2" /></svg></a>
+		</div>
+	</div>
+</section>
+
+<script>
+	const homeCta = document.querySelector('[data-home-cta]');
+	if (homeCta) {
+		const observer = new IntersectionObserver(([entry]) => {
+			if (!entry?.isIntersecting) return;
+			homeCta.querySelectorAll('[data-cta-reveal]').forEach((element) => {
+				element.classList.remove('animate-pause');
+				element.classList.add('animate-play');
+			});
+			observer.disconnect();
+		}, { threshold: 0.3 });
+		observer.observe(homeCta);
+	}
+</script>

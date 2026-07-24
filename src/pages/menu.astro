@@ -1,0 +1,14 @@
+---
+import Header from '../components/Header.astro';
+import Menu from '../components/Menu.astro';
+import Footer from '../components/Footer.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Menú | Casa Blanca" description="Descubre el menú de Casa Blanca en Melgar, Tolima.">
+	<Header overlay={false} />
+	<main>
+		<Menu />
+	</main>
+	<Footer />
+</Layout>

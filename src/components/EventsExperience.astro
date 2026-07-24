@@ -1,0 +1,108 @@
+---
+import BotanicalEngraving from './BotanicalEngraving.astro';
+
+const events = [
+	{
+		number: '01',
+		title: 'Celebraciones',
+		subtitle: 'Cumpleaños, aniversarios y momentos especiales',
+		description: 'Preparamos una mesa íntima, un menú pensado para compartir y los detalles necesarios para que la ocasión se sienta realmente personal.',
+		image: '/images/events/celebraciones-privadas.png',
+		alt: 'Amigos celebrando alrededor de una mesa en Casa Blanca',
+		capacity: '6 a 24 invitados',
+	},
+	{
+		number: '02',
+		title: 'Bodas íntimas',
+		subtitle: 'Recepciones pequeñas y cenas de compromiso',
+		description: 'Creamos una celebración cálida alrededor de la gastronomía, con ambientación elegante y un servicio diseñado junto a la pareja.',
+		image: '/images/events/bodas-intimas.png',
+		alt: 'Recepción íntima de boda iluminada con velas en Casa Blanca',
+		capacity: 'Hasta 40 invitados',
+	},
+	{
+		number: '03',
+		title: 'Corporativos',
+		subtitle: 'Reuniones, cenas de equipo y cierres de año',
+		description: 'Un espacio privado, atención precisa y diferentes formatos de menú para conversar, presentar o celebrar con tu equipo.',
+		image: '/images/events/eventos-corporativos.png',
+		alt: 'Cena corporativa privada en Casa Blanca',
+		capacity: '8 a 32 invitados',
+	},
+];
+---
+
+<section class="relative isolate overflow-hidden bg-primary text-secondary">
+	<div class="pointer-events-none absolute -bottom-52 -left-44 -z-20 w-[40rem] text-accent/10" aria-hidden="true">
+		<BotanicalEngraving class="w-full" />
+	</div>
+	<div class="absolute inset-0 -z-30 bg-[radial-gradient(circle_at_20%_50%,rgba(200,169,106,0.13),transparent_42%)]"></div>
+
+	<div class="mx-auto grid min-h-[680px] max-w-[1440px] lg:grid-cols-2 lg:items-stretch">
+		<div class="flex items-center px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
+			<div class="max-w-xl">
+				<div class="flex items-center gap-4 text-accent">
+					<span class="h-px w-10 bg-current"></span>
+					<p class="text-[0.65rem] font-bold tracking-[0.25em] uppercase">Eventos Casa Blanca</p>
+				</div>
+				<h1 class="mt-7 text-[clamp(4rem,7vw,7.5rem)] leading-[0.8] font-medium tracking-[-0.05em]">
+					Celebra a tu <span class="italic font-normal text-accent">manera.</span>
+				</h1>
+				<p class="mt-8 max-w-lg text-sm leading-7 text-secondary/60 sm:text-base sm:leading-8">
+					En Casa Blanca diseñamos encuentros alrededor de una buena mesa. Tú nos cuentas la ocasión y nosotros cuidamos el espacio, el menú y cada detalle.
+				</p>
+				<a href="#tipos-de-evento" class="btn-primary mt-9 min-h-14 px-7 text-xs font-bold tracking-[0.16em] uppercase">Ver experiencias</a>
+			</div>
+		</div>
+
+		<div class="relative min-h-[430px] lg:min-h-full">
+			<img src="/images/events/bodas-intimas.png" alt="Celebración íntima en Casa Blanca" width="1536" height="1024" class="absolute inset-0 h-full w-full object-cover" />
+			<div class="absolute inset-0 bg-gradient-to-r from-primary/35 via-transparent to-transparent"></div>
+		</div>
+	</div>
+</section>
+
+<section id="tipos-de-evento" class="bg-secondary py-24 text-primary sm:py-28 lg:py-32">
+	<div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+		<div class="mx-auto max-w-3xl text-center">
+			<p class="text-[0.65rem] font-bold tracking-[0.25em] text-accent uppercase">Elige tu experiencia</p>
+			<h2 class="mt-5 text-[clamp(3.4rem,6vw,6rem)] leading-[0.86] font-medium tracking-[-0.04em]">
+				Un espacio para cada <span class="italic font-normal text-accent">historia.</span>
+			</h2>
+			<p class="mx-auto mt-6 max-w-xl text-sm leading-7 text-muted">Cada evento se adapta al número de invitados, la ocasión y la forma en la que quieres vivirlo.</p>
+		</div>
+
+		<div class="mt-14 grid gap-6 lg:mt-16 lg:grid-cols-3">
+			{events.map((event) => (
+				<article data-event-card class="group flex flex-col overflow-hidden border border-primary/10 bg-white shadow-[0_18px_60px_rgba(15,15,16,0.06)]">
+					<div class="relative aspect-[4/3] overflow-hidden">
+						<img src={event.image} alt={event.alt} width="1776" height="887" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]" />
+						<div class="absolute inset-0 bg-gradient-to-t from-primary/55 via-transparent to-transparent"></div>
+						<span class="absolute right-5 bottom-4 font-display text-6xl leading-none italic text-accent/80">{event.number}</span>
+					</div>
+
+					<div class="flex flex-1 flex-col p-7 sm:p-8">
+						<p class="text-[0.58rem] font-bold tracking-[0.16em] text-accent uppercase">{event.capacity}</p>
+						<h3 class="mt-3 font-display text-4xl font-semibold">{event.title}</h3>
+						<p class="mt-2 text-[0.64rem] font-bold tracking-[0.1em] text-muted uppercase">{event.subtitle}</p>
+						<p class="mt-5 flex-1 text-sm leading-7 text-muted">{event.description}</p>
+						<a href="/reservas" class="mt-7 inline-flex items-center gap-3 border-t border-primary/10 pt-5 text-[0.62rem] font-bold tracking-[0.15em] uppercase transition-colors group-hover:text-accent">
+							Solicitar información
+							<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.2" /></svg>
+						</a>
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<section class="border-t border-white/10 bg-primary py-20 text-secondary sm:py-24">
+	<div class="mx-auto flex max-w-[1440px] flex-col gap-9 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12 xl:px-16">
+		<div class="max-w-3xl">
+			<p class="text-[0.65rem] font-bold tracking-[0.24em] text-accent uppercase">¿Tienes algo diferente en mente?</p>
+			<h2 class="mt-4 font-display text-4xl leading-tight font-medium sm:text-6xl">Cuéntanos qué quieres celebrar.</h2>
+		</div>
+		<a href="/reservas" class="btn-primary min-h-14 shrink-0 px-8 text-xs font-bold tracking-[0.16em] uppercase">Planear mi evento</a>
+	</div>
+</section>

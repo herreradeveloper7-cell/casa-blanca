@@ -1,0 +1,109 @@
+---
+interface Props {
+	showCta?: boolean;
+}
+
+const { showCta = true } = Astro.props;
+
+const currentYear = new Date().getFullYear();
+
+const navigation = [
+	{ label: 'Nuestra historia', href: '/#historia' },
+	{ label: 'Menú', href: '/menu' },
+	{ label: 'Eventos especiales', href: '/eventos' },
+	{ label: 'Reservas', href: '/reservas' },
+];
+---
+
+<footer class="relative overflow-hidden bg-primary text-secondary">
+	<div class="pointer-events-none absolute -right-20 bottom-0 select-none font-display text-[clamp(8rem,23vw,24rem)] leading-none font-medium tracking-[-0.08em] text-white/[0.025]" aria-hidden="true">
+		CB
+	</div>
+
+	{showCta && <section class="relative border-b border-white/10" aria-labelledby="footer-cta-title">
+		<div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-20 sm:px-8 md:py-24 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 lg:py-28 xl:px-16">
+			<div class="max-w-3xl">
+				<div class="mb-6 flex items-center gap-4 text-accent">
+					<span class="h-px w-10 bg-current"></span>
+					<p class="text-[0.65rem] font-bold tracking-[0.25em] uppercase">Una mesa te espera</p>
+				</div>
+				<h2 id="footer-cta-title" class="text-[clamp(3.2rem,7vw,6.5rem)] leading-[0.9] font-medium tracking-[-0.035em] text-balance">
+					Hagamos de hoy una <span class="italic font-normal text-accent">ocasión especial.</span>
+				</h2>
+			</div>
+
+			<a href="/reservas" class="btn-primary min-h-14 w-fit gap-4 px-7 text-xs font-bold tracking-[0.17em] uppercase lg:mb-2">
+				Reservar una mesa
+				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+					<path d="M3.75 9H14.25M10 4.75L14.25 9L10 13.25" stroke="currentColor" stroke-width="1.25" />
+				</svg>
+			</a>
+		</div>
+	</section>}
+
+	<div class="relative mx-auto max-w-[1440px] px-5 pt-16 pb-8 sm:px-8 lg:px-12 lg:pt-20 xl:px-16">
+		<div class="grid gap-14 border-b border-white/10 pb-16 md:grid-cols-2 lg:grid-cols-[1.25fr_0.7fr_0.9fr_0.9fr] lg:gap-10 lg:pb-20">
+			<div class="max-w-sm">
+				<a href="/" class="group inline-flex items-center gap-3" aria-label="Casa Blanca, volver al inicio">
+					<span class="grid size-12 place-items-center rounded-full border border-secondary/40 font-display text-xl italic transition-colors duration-300 group-hover:border-accent group-hover:text-accent">CB</span>
+					<span class="font-display text-[2rem] leading-none font-medium tracking-[0.06em]">Casa Blanca</span>
+				</a>
+				<p class="mt-7 text-sm leading-7 text-secondary/55">
+					Cocina contemporánea, encuentros memorables y una hospitalidad pensada para hacerte sentir en casa.
+				</p>
+				<div class="mt-7 flex gap-3" aria-label="Redes sociales">
+					<a href="#" class="grid size-10 place-items-center rounded-full border border-white/15 text-secondary/70 transition-all duration-300 hover:border-accent hover:bg-accent hover:text-primary" aria-label="Instagram" title="Enlace de Instagram pendiente">
+						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.5" />
+							<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
+							<circle cx="17.5" cy="6.7" r="1" fill="currentColor" />
+						</svg>
+					</a>
+					<a href="#" class="grid size-10 place-items-center rounded-full border border-white/15 text-secondary/70 transition-all duration-300 hover:border-accent hover:bg-accent hover:text-primary" aria-label="Facebook" title="Enlace de Facebook pendiente">
+						<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d="M13.5 21v-8h2.75l.42-3.2H13.5V7.75c0-.93.26-1.56 1.6-1.56h1.7V3.33A23 23 0 0 0 14.32 3C11.87 3 10.2 4.5 10.2 7.3v2.5H7.43V13h2.77v8h3.3Z" />
+						</svg>
+					</a>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="text-[0.65rem] font-bold tracking-[0.2em] text-accent uppercase">Explora</h3>
+				<nav class="mt-6 flex flex-col items-start gap-4" aria-label="Navegación del pie de página">
+					{navigation.map((item) => (
+						<a href={item.href} class="text-sm text-secondary/60 transition-colors duration-300 hover:text-secondary">{item.label}</a>
+					))}
+				</nav>
+			</div>
+
+			<div>
+				<h3 class="text-[0.65rem] font-bold tracking-[0.2em] text-accent uppercase">Visítanos</h3>
+				<div class="mt-6 space-y-5 text-sm leading-6 text-secondary/60">
+					<p>Melgar, Tolima<br />Colombia</p>
+					<p class="text-xs italic text-secondary/35">Dirección exacta pendiente</p>
+					<a href="https://maps.google.com/?q=Melgar,+Tolima" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 border-b border-accent/40 pb-1 text-xs font-bold tracking-[0.12em] text-secondary uppercase transition-colors hover:border-accent hover:text-accent">
+						Ver ubicación
+						<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 4H10V9" stroke="currentColor" stroke-width="1.2" /></svg>
+					</a>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="text-[0.65rem] font-bold tracking-[0.2em] text-accent uppercase">Horarios</h3>
+				<div class="mt-6 space-y-5 text-sm leading-6 text-secondary/60">
+					<p><span class="block text-secondary/85">Martes — Domingo</span>12:00 m. — 11:00 p. m.</p>
+					<p><span class="block text-secondary/85">Lunes</span>Cerrado</p>
+					<a href="/reservas" class="inline-flex border-b border-accent/40 pb-1 text-xs font-bold tracking-[0.12em] text-secondary uppercase transition-colors hover:border-accent hover:text-accent">Contacto y reservas</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="flex flex-col gap-4 pt-7 text-[0.62rem] font-semibold tracking-[0.12em] text-secondary/35 uppercase sm:flex-row sm:items-center sm:justify-between">
+			<p>© {currentYear} Casa Blanca. Todos los derechos reservados.</p>
+			<div class="flex gap-6">
+				<a href="#" class="transition-colors hover:text-secondary">Privacidad</a>
+				<a href="#" class="transition-colors hover:text-secondary">Términos</a>
+			</div>
+		</div>
+	</div>
+</footer>

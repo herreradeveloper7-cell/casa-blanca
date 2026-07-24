@@ -1,0 +1,81 @@
+---
+import Header from './Header.astro';
+import BotanicalEngraving from './BotanicalEngraving.astro';
+---
+
+<section id="inicio" class="relative isolate flex min-h-[760px] overflow-hidden bg-primary text-secondary lg:min-h-screen">
+	<div class="absolute inset-0 -z-30 bg-[#0b0b0c]"></div>
+	<div class="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_58%_48%_at_50%_46%,rgba(200,169,106,0.15)_0%,rgba(15,15,16,0.36)_48%,rgba(6,6,7,0.94)_100%)]"></div>
+	<div class="absolute inset-0 -z-10 opacity-35 [background-image:radial-gradient(rgba(248,246,242,0.13)_0.55px,transparent_0.55px)] [background-size:7px_7px]"></div>
+
+	<div data-load-animation class="pointer-events-none absolute -bottom-24 -left-36 -z-10 w-[30rem] animate-fade-right animate-once animate-duration-1000 animate-pause text-accent/24 sm:-left-24 sm:w-[36rem] lg:-bottom-36 lg:-left-16 lg:w-[45rem]">
+		<BotanicalEngraving class="h-auto w-full" />
+	</div>
+	<div data-load-animation class="pointer-events-none absolute -top-16 -right-48 -z-10 w-[29rem] -scale-x-100 animate-fade-left animate-once animate-duration-1000 animate-pause text-accent/20 sm:-right-28 sm:w-[34rem] lg:-top-28 lg:-right-14 lg:w-[43rem]">
+		<BotanicalEngraving class="h-auto w-full" />
+	</div>
+
+	<Header />
+
+	<div class="mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-center px-5 pt-28 pb-32 text-center sm:px-8 lg:px-12 lg:pt-32 lg:pb-36 xl:px-16">
+		<div class="max-w-5xl">
+			<div data-load-animation class="mb-6 flex animate-blurred-fade-in animate-once animate-duration-1000 animate-pause items-center justify-center gap-4 text-accent sm:mb-8">
+				<span class="h-px w-8 bg-current sm:w-12"></span>
+				<p class="text-[0.65rem] font-bold tracking-[0.28em] uppercase sm:text-xs">Cocina contemporánea · Melgar, Tolima</p>
+				<span class="h-px w-8 bg-current sm:w-12"></span>
+			</div>
+
+			<h1 data-load-animation class="animate-pulse-fade-in animate-once animate-duration-1000 animate-ease-out animate-pause text-[clamp(4rem,10vw,9.5rem)] leading-[0.76] font-medium tracking-[-0.045em] text-balance">
+				Casa <span class="italic font-normal text-accent">Blanca</span>
+			</h1>
+
+			<p data-load-animation class="mx-auto mt-8 max-w-xl animate-slide-up-fade animate-once animate-duration-1000 animate-ease-out animate-pause text-sm leading-7 font-medium tracking-[0.04em] text-secondary/80 sm:mt-10 sm:text-base sm:leading-8">
+				Una mesa, una historia. Descubre una experiencia donde la cocina, el detalle y la hospitalidad se encuentran.
+			</p>
+
+			<div data-load-animation class="mt-9 flex animate-fade-up animate-once animate-duration-700 animate-ease-out animate-pause flex-col items-stretch justify-center gap-3 sm:mt-11 sm:flex-row sm:items-center">
+				<a href="/reservas" class="btn-primary min-h-14 px-8 text-xs font-bold tracking-[0.17em] uppercase sm:min-w-48">
+					Reservar mesa
+				</a>
+				<a href="/menu" class="inline-flex min-h-14 items-center justify-center gap-3 border border-secondary/50 px-8 text-xs font-bold tracking-[0.17em] uppercase transition-colors duration-300 hover:border-secondary hover:bg-secondary hover:text-primary sm:min-w-48">
+					Explorar menú
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.2" />
+					</svg>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div data-load-animation class="absolute right-5 bottom-7 left-5 flex animate-fade-up animate-once animate-duration-1000 animate-ease-out animate-pause items-end justify-between text-secondary/65 sm:right-8 sm:left-8 lg:right-12 lg:bottom-9 lg:left-12 xl:right-16 xl:left-16">
+		<p class="hidden text-[0.6rem] leading-5 font-semibold tracking-[0.16em] uppercase sm:block">
+			Martes — Domingo<br />12:00 m. — 11:00 p. m.
+		</p>
+		<a href="#historia" class="group mx-auto flex flex-col items-center gap-2 text-[0.58rem] font-semibold tracking-[0.18em] uppercase transition-colors hover:text-accent sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+			Descubrir
+			<span class="h-8 w-px origin-top bg-current transition-transform duration-300 group-hover:scale-y-125"></span>
+		</a>
+		<p class="hidden text-right text-[0.6rem] leading-5 font-semibold tracking-[0.16em] uppercase sm:block">
+			Reservas y eventos<br />+57 601 000 0000
+		</p>
+	</div>
+</section>
+
+<script>
+	const playHeroAnimations = () => {
+		requestAnimationFrame(() => {
+			requestAnimationFrame(() => {
+				document.querySelectorAll('[data-load-animation]').forEach((element) => {
+					element.classList.remove('animate-pause');
+					element.classList.add('animate-play');
+				});
+			});
+		});
+	};
+
+	if (document.readyState === 'complete') {
+		playHeroAnimations();
+	} else {
+		window.addEventListener('load', playHeroAnimations, { once: true });
+	}
+</script>
